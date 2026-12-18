@@ -1,0 +1,36 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.eta.qstileflat'
+    compileSdk 37
+    compileSdkMinor 2
+
+    defaultConfig {
+        applicationId 'com.eta.qstileflat'
+        minSdk 29
+        targetSdk 37
+        versionCode 16
+        versionName '2.5'
+    }
+
+    buildTypes {
+        release {
+            // 开源版用 debug 签名，方便自行构建安装；正式发布请换成自己的签名
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // libxposed API：仅编译期，由框架在运行时注入，绝不能打进 APK
+    compileOnly 'io.github.libxposed:api:102.0.0'
+    // service：打包进 APK，框架通过 ContentProvider 与模块通信
+    implementation 'io.github.libxposed:service:102.0.0'
+}
